@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Score Calculator — Percent, Letter & Miss Budget</title>
+<meta name="description" content="Test score calculator: questions right or wrong in, percent and letter grade out, with a grading chart and how many you can miss for each grade.">
+<link rel="canonical" href="https://grade.devtechlabs.xyz/test-score-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grade Calculators by DevTech Labs">
+<meta property="og:title" content="Test Score Calculator — Percent, Letter & Miss Budget">
+<meta property="og:description" content="Test score calculator: questions right or wrong in, percent and letter grade out, with a grading chart and how many you can miss for each grade.">
+<meta property="og:url" content="https://grade.devtechlabs.xyz/test-score-calculator/">
+<meta property="og:image" content="https://grade.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://grade.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Test Score Calculator — Percent, Letter & Miss Budget">
+<meta name="twitter:description" content="Test score calculator: questions right or wrong in, percent and letter grade out, with a grading chart and how many you can miss for each grade.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://grade.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Test score calculator", "item": "https://grade.devtechlabs.xyz/test-score-calculator/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav"><a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>Grade Calculators<small>by DevTech Labs</small></span></a><nav aria-label="Main"><a href="/final-grade-calculator/">Final grade</a><a href="/weighted-grade-calculator/">Weighted grade</a><a href="/gpa-calculator/">GPA</a><a href="/test-score-calculator/" aria-current="page">Test score</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › Test score calculator</p>
+<h1>Test score calculator</h1>
+<p class="lede">How many questions were on the test, and how many did you get right — or wrong? Get your percent, your letter grade, a full grading chart for that test length, and your miss budget: how many questions you can afford to miss for each letter grade.</p>
+<div class="bluf"><strong>Quick answer:</strong> 34 right out of 40 is 34 ÷ 40 × 100 = <strong>85%, a B</strong> on the common 90/80/70/60 scale. Each question on a 40-question test is worth 2.5 percentage points, so an A (90%) allows at most <strong>4 misses</strong>.</div>
+<section class="calc" aria-label="Test score calculator">
+<h2>Calculate your test score</h2>
+<fieldset><legend>I know my number…</legend><div class="seg">
+<label><input type="radio" name="mode" value="wrong" checked><span>Wrong</span></label>
+<label><input type="radio" name="mode" value="right"><span>Right</span></label>
+</div></fieldset>
+<div class="fields" style="margin-top:16px">
+<div class="field"><label for="total">Total questions<span class="hint">Or total points, if questions carry different marks</span></label><input id="total" type="number" inputmode="numeric" min="1" step="1" value="40"></div>
+<div class="field"><label for="count" id="count-label">Number wrong<span class="hint">Half points allowed, e.g. 4.5</span></label><input id="count" type="number" inputmode="decimal" min="0" step="any" value="6"></div>
+<div class="field"><label for="scale">Letter scale</label><select id="scale">
+<option value="simple" selected>Simple — A 90, B 80, C 70, D 60</option>
+<option value="plusminus">Plus/minus — A+ 97, A 93, A− 90…</option>
+</select></div>
+</div>
+<div class="results" id="result" aria-live="polite"></div>
+<div id="chart"></div>
+</section>
+<h2>How to use this calculator</h2>
+<ol class="steps">
+<li>Enter the <strong>total questions</strong> on the test. If questions are worth different marks, enter the total points instead and count points lost or earned — the percent is the same either way.</li>
+<li>Choose whether you are entering the number <strong>wrong</strong> or the number <strong>right</strong>, whichever pile you counted. Teachers marking a stack usually count wrong; students checking a returned paper usually count right.</li>
+<li>Read your percent and letter, then check the <strong>miss budget</strong>: before a test it tells you your margin for each grade; after a test it tells you how close the next grade was.</li>
+<li>Use the grading chart to mark the rest of a class set without re-entering numbers — find each student's number wrong and read across.</li>
+</ol>
+<h2>The formula</h2>
+<div class="formula">Percent = correct ÷ total × 100        (correct = total − wrong)
+Each question is worth 100 ÷ total percentage points
+Miss budget for a grade floor g% = floor(total × (1 − g ÷ 100))</div>
+<p>The letter is read from the exact percent, not a rounded one: 89.96% displays as 90.0% if rounded carelessly, but it is still a B on a 90-point A floor. This calculator compares the unrounded value, and shows two decimals so boundary cases are visible instead of hidden.</p>
+<h2>Worked examples</h2>
+<h3>Example 1 — 6 wrong on a 40-question test</h3>
+<p>Correct = 40 − 6 = 34. Percent = 34 ÷ 40 × 100 = <strong>85%, a B</strong>. Each question costs 100 ÷ 40 = 2.5 points, so two more correct answers (36/40 = 90%) would have reached an A.</p>
+<h3>Example 2 — an awkward test length</h3>
+<p>23 questions, 5 wrong: 18 ÷ 23 × 100 = <strong>78.26%, a C</strong>. Awkward totals are exactly where a chart beats mental maths — each question here is worth about 4.35 points, and one more correct answer (19/23 = 82.6%) would have made it a B.</p>
+<h3>Example 3 — points instead of questions</h3>
+<p>A paper marked out of 75 points where you lost 9: enter total 75, wrong 9. Correct points = 66, percent = 66 ÷ 75 × 100 = <strong>88%, a B</strong> (a B+ on the plus/minus scale). The method does not care whether the unit is questions or points, as long as both numbers use the same unit.</p>
+<h2>Miss-budget table</h2>
+<p>Most questions you can miss and still reach each grade, on the simple scale:</p>
+<div class="tablewrap"><table><thead><tr><th class="num">Questions</th><th class="num">Each miss costs</th><th class="num">Miss at most for an A (90%)</th><th class="num">For a B (80%)</th><th class="num">For a C (70%)</th><th class="num">For a D (60%)</th></tr></thead><tbody>
+<tr><td class="num">10</td><td class="num">10 points</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td></tr>
+<tr><td class="num">20</td><td class="num">5 points</td><td class="num">2</td><td class="num">4</td><td class="num">6</td><td class="num">8</td></tr>
+<tr><td class="num">25</td><td class="num">4 points</td><td class="num">2</td><td class="num">5</td><td class="num">7</td><td class="num">10</td></tr>
+<tr><td class="num">40</td><td class="num">2.5 points</td><td class="num">4</td><td class="num">8</td><td class="num">12</td><td class="num">16</td></tr>
+<tr><td class="num">50</td><td class="num">2 points</td><td class="num">5</td><td class="num">10</td><td class="num">15</td><td class="num">20</td></tr>
+<tr><td class="num">100</td><td class="num">1 point</td><td class="num">10</td><td class="num">20</td><td class="num">30</td><td class="num">40</td></tr>
+</tbody></table></div>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Entering wrong when you meant right.</strong> 6 wrong on 40 is 85%; 6 right on 40 is 15%. The toggle at the top exists because this is the single most common slip — check it before believing a shocking result.</li>
+<li><strong>Counting bonus questions in the total.</strong> If a test has 40 questions plus 2 bonus, the denominator is usually 40 and bonus answers push you above your raw percent. Enter the official total your teacher grades against.</li>
+<li><strong>Rounding before grading.</strong> 89.6% is not an A on a 90 floor, however it is displayed. Some teachers round percents first — that is their policy to state, not a calculator's to assume.</li>
+<li><strong>Assuming every school uses 90/80/70/60.</strong> Cut-offs vary by school, district and country, and some use a 50% pass mark. If yours differ, the percent from this page is still exact — apply your own letter table to it.</li>
+<li><strong>Negative marking.</strong> Entrance exams that deduct marks for wrong answers need a different sum (marks earned minus penalty, over marks possible). This calculator is for ordinary tests with no penalty.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>What grade is 85 percent?</summary><p>A B on the common simple scale (A 90–100, B 80–89, C 70–79, D 60–69, F below 60), and a B on the plus/minus scale too (B = 83–86). Your school's own cut-offs always win.</p></details>
+<details><summary>How many can I miss and still get an A?</summary><p>At most 10% of the questions, rounded down: 2 on a 20-question test, 4 on 40, 5 on 50. The miss-budget table above and the live result both show this for your exact test length.</p></details>
+<details><summary>Can I use this for a test marked in points?</summary><p>Yes. Enter total points as the total and points lost (or earned) as the count. The percent, letter and chart work identically.</p></details>
+<details><summary>Why does the chart stop at 200 rows?</summary><p>For tests longer than 200 questions or points, a full chart is a wall of rows nobody reads; the percent and miss budget still calculate for any total. Marking a stack that large is better done from the percent formula.</p></details>
+<details><summary>Does this replace my teacher's grade?</summary><p>No. Curves, rounding policies, dropped questions and extra credit are your teacher's decisions. This gives the raw percent and the standard letter so you can see where you stand.</p></details>
+<h2>Reference</h2>
+<p>For how grades and GPA fit into college planning, see the College Board's student site, <a href="https://bigfuture.collegeboard.org/" rel="noopener" target="_blank">BigFuture by College Board</a>. Your school's handbook defines its own grading scale.</p>
+<h2>Related calculators</h2><div class="grid"><a class="card" href="/final-grade-calculator/"><h3>Final grade calculator</h3><p>What you need on the final — percent or points mode, with a saved multi-class planner.</p><p class="go">Open calculator →</p></a><a class="card" href="/weighted-grade-calculator/"><h3>Weighted grade calculator</h3><p>Categories with scores and weights: your current grade and each category's contribution.</p><p class="go">Open calculator →</p></a><a class="card" href="/gpa-calculator/"><h3>GPA calculator</h3><p>Semester and cumulative GPA from credits and letter or percent grades.</p><p class="go">Open calculator →</p></a></div><p>Or go back to <a href="/">all grade calculators</a>.</p>
+<p class="updated">Last updated 31 December 2026</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Grade Calculators</h3><p>Free final-grade, weighted-grade, GPA and test-score calculators for students — honest answers, including when a target is already secured or no longer reachable.</p><p class="small">© 2026 DevTech Labs · Muhammad Hamza</p><p class="small"><a href="mailto:hamzarajpoot0312615@gmail.com">hamzarajpoot0312615@gmail.com</a></p></div>
+<div><h3>Calculators</h3><ul><li><a href="/final-grade-calculator/">Final grade calculator</a></li><li><a href="/weighted-grade-calculator/">Weighted grade calculator</a></li><li><a href="/gpa-calculator/">GPA calculator</a></li><li><a href="/test-score-calculator/">Test score calculator</a></li><li><a href="/">All grade calculators</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: your school's syllabus, rounding, curves and extra-credit rules always win over any calculator. Nothing you type is uploaded. Last updated 31 December 2026.</p>
+</div></footer>
+<script src="/assets/i18n.js" defer></script>
+<script src="/assets/testscore.js" defer></script>
+</body>
+</html>
