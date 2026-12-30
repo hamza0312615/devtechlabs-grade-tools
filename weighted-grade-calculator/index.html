@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighted Grade Calculator — Category Scores & Weights</title>
+<meta name="description" content="Add category scores and weights to get your current weighted grade, each category's contribution, and your best/worst possible finish. Free, no signup.">
+<link rel="canonical" href="https://grade.devtechlabs.xyz/weighted-grade-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grade Calculators by DevTech Labs">
+<meta property="og:title" content="Weighted Grade Calculator — Category Scores & Weights">
+<meta property="og:description" content="Add category scores and weights to get your current weighted grade, each category's contribution, and your best/worst possible finish. Free, no signup.">
+<meta property="og:url" content="https://grade.devtechlabs.xyz/weighted-grade-calculator/">
+<meta property="og:image" content="https://grade.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://grade.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Weighted Grade Calculator — Category Scores & Weights">
+<meta name="twitter:description" content="Add category scores and weights to get your current weighted grade, each category's contribution, and your best/worst possible finish. Free, no signup.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://grade.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Weighted grade calculator", "item": "https://grade.devtechlabs.xyz/weighted-grade-calculator/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav"><a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>Grade Calculators<small>by DevTech Labs</small></span></a><nav aria-label="Main"><a href="/final-grade-calculator/">Final grade</a><a href="/weighted-grade-calculator/" aria-current="page">Weighted grade</a><a href="/gpa-calculator/">GPA</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › Weighted grade calculator</p>
+<h1>Weighted grade calculator</h1>
+<p class="lede">Most courses do not count every assignment equally: homework might be 20%, quizzes 30% and exams 50%. Add each category with its score and weight to see your real current grade — and exactly how many points each category contributed.</p>
+<div class="bluf"><strong>Quick answer:</strong> homework 90% at 20% weight, quizzes 80% at 30%, exams 85% at 50% gives 18 + 24 + 42.5 = <strong>84.5%</strong> overall. A simple average of 90, 80 and 85 would say 85% — close here, but with uneven weights the gap can be several points.</div>
+<section class="calc" aria-label="Weighted grade calculator">
+<h2>Calculate your weighted grade</h2>
+<div id="rows"></div>
+<div class="btnrow"><button type="button" class="btn secondary" id="add-row">Add category</button></div>
+<div class="results" id="result" aria-live="polite"></div>
+</section>
+<h2>How to use this calculator</h2>
+<ol class="steps">
+<li>Copy the <strong>category weights</strong> from your syllabus — for example homework 20%, quizzes 30%, exams 50%.</li>
+<li>Enter your <strong>average score in each category</strong>. If a category has several assignments, average them first (or use points: total earned ÷ total possible).</li>
+<li>Add or remove rows to match your course. Weights that do not yet add to 100% are fine — the calculator shows your standing on work done so far, plus your best and worst possible finish.</li>
+<li>Use the contribution table to see where points are being won or lost before you decide what to study.</li>
+</ol>
+<h2>The formula</h2>
+<div class="formula">Weighted grade = Σ (category score × category weight) ÷ Σ weights
+Example: (90×20 + 80×30 + 85×50) ÷ 100 = 8450 ÷ 100 = 84.5%</div>
+<p>Each category contributes <em>score × weight ÷ 100</em> points toward your final grade. A 50%-weight category moves your grade two and a half times as much as a 20%-weight one — which is why one bad exam hurts more than one bad homework.</p>
+<h2>Worked examples</h2>
+<h3>Example 1 — three categories</h3>
+<p>Homework 90% (20%), quizzes 80% (30%), exams 85% (50%): contributions are 18, 24 and 42.5 points, totalling <strong>84.5% (a B)</strong>.</p>
+<h3>Example 2 — four categories</h3>
+<p>Participation 95% (10%), homework 88% (20%), midterm 76% (30%), final project 92% (40%): 9.5 + 17.6 + 22.8 + 36.8 = <strong>86.7%</strong>. Notice the weak midterm still cost less than the strong project earned, because the project carried more weight.</p>
+<h3>Example 3 — mid-semester, weights incomplete</h3>
+<p>So far only homework (92%, weight 30%) and quizzes (84%, weight 20%) are graded: (27.6 + 16.8) ÷ 50 = <strong>88.8% so far</strong>. With 50% of the course left, the best possible finish is 94.4% and the worst is 44.4% — plenty still to play for. When the remaining work is a final exam, the <a href="/final-grade-calculator/">final grade calculator</a> tells you the exact score you need.</p>
+<h2>Reference table: what one category is worth</h2>
+<div class="tablewrap"><table><thead><tr><th>Category weight</th><th class="num">10-point score change moves grade by</th><th class="num">Scoring 100% contributes</th></tr></thead><tbody>
+<tr><td>10%</td><td class="num">1.0 point</td><td class="num">10 points</td></tr>
+<tr><td>20%</td><td class="num">2.0 points</td><td class="num">20 points</td></tr>
+<tr><td>30%</td><td class="num">3.0 points</td><td class="num">30 points</td></tr>
+<tr><td>40%</td><td class="num">4.0 points</td><td class="num">40 points</td></tr>
+<tr><td>50%</td><td class="num">5.0 points</td><td class="num">50 points</td></tr>
+</tbody></table></div>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Averaging the percentages.</strong> (90 + 80 + 85) ÷ 3 ignores weights entirely. Always multiply by weight first.</li>
+<li><strong>Weights that do not add to 100%.</strong> If your syllabus weights total 90% or 110%, something is missing or double-counted — check before trusting any result, ours included.</li>
+<li><strong>Entering one assignment instead of the category average.</strong> A single 60% quiz inside a category averaging 85% should not be entered as the category score.</li>
+<li><strong>Forgetting dropped scores.</strong> If the lowest quiz is dropped, your category average is higher than the raw list suggests.</li>
+<li><strong>Confusing points with percent.</strong> 45/50 on a quiz is 90%, not 45%. Convert to percent, or use points mode on the <a href="/final-grade-calculator/">final grade calculator</a> for points-based classes.</li>
+</ul>
+<h2>Frequently asked questions</h2><details><summary>What if my weights do not add up to 100% yet?</summary><p>That is normal mid-semester. The calculator divides by the weight entered so far to show your current standing, and also shows your best and worst possible finish once the remaining weight is graded.</p></details><details><summary>How do I average a category with different point values?</summary><p>Add the points you earned and divide by the points possible, then multiply by 100. That points-based average is more accurate than averaging percentages when assignments are worth different amounts.</p></details><details><summary>Where do I find my category weights?</summary><p>Your course syllabus or the gradebook settings in your school portal. If neither lists them, ask your teacher — guessing weights makes every calculator wrong.</p></details>
+<h2>Reference</h2>
+<p>Weighted averages are the same idea as a weighted mean in statistics. For a friendly refresher on means and how weighting changes them, see <a href="https://www.khanacademy.org/" rel="noopener" target="_blank">Khan Academy</a> and search for &ldquo;weighted mean&rdquo;.</p>
+<h2>Related calculators</h2><div class="grid"><a class="card" href="/final-grade-calculator/"><h3>Final grade calculator</h3><p>What you need on the final — percent or points mode, with a saved multi-class planner.</p><p class="go">Open calculator →</p></a><a class="card" href="/gpa-calculator/"><h3>GPA calculator</h3><p>Semester GPA from credits and letter or percent grades, plus cumulative projection.</p><p class="go">Open calculator →</p></a></div><p>Or go back to <a href="/">all grade calculators</a>.</p>
+<p class="updated">Last updated 30 December 2026</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Grade Calculators</h3><p>Free final-grade, weighted-grade and GPA calculators for students — honest answers, including when a target is already secured or no longer reachable.</p><p class="small">© 2026 DevTech Labs · Muhammad Hamza</p><p class="small"><a href="mailto:hamzarajpoot0312615@gmail.com">hamzarajpoot0312615@gmail.com</a></p></div>
+<div><h3>Calculators</h3><ul><li><a href="/final-grade-calculator/">Final grade calculator</a></li><li><a href="/weighted-grade-calculator/">Weighted grade calculator</a></li><li><a href="/gpa-calculator/">GPA calculator</a></li><li><a href="/">All grade calculators</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: your school&rsquo;s syllabus, rounding, curves and extra-credit rules always win over any calculator. Nothing you type is uploaded. Last updated 30 December 2026.</p>
+</div></footer>
+<script src="/assets/i18n.js" defer></script>
+<script src="/assets/weighted.js" defer></script>
+</body>
+</html>

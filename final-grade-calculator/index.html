@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Grade Calculator — What You Need on the Final</title>
+<meta name="description" content="What score do you need on the final? Percent or points mode, best/worst finish, letter table, questions you can miss, and a saved multi-class planner.">
+<link rel="canonical" href="https://grade.devtechlabs.xyz/final-grade-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grade Calculators by DevTech Labs">
+<meta property="og:title" content="Final Grade Calculator — What You Need on the Final">
+<meta property="og:description" content="What score do you need on the final? Percent or points mode, best/worst finish, letter table, questions you can miss, and a saved multi-class planner.">
+<meta property="og:url" content="https://grade.devtechlabs.xyz/final-grade-calculator/">
+<meta property="og:image" content="https://grade.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://grade.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Final Grade Calculator — What You Need on the Final">
+<meta name="twitter:description" content="What score do you need on the final? Percent or points mode, best/worst finish, letter table, questions you can miss, and a saved multi-class planner.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://grade.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Final grade calculator", "item": "https://grade.devtechlabs.xyz/final-grade-calculator/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav"><a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>Grade Calculators<small>by DevTech Labs</small></span></a><nav aria-label="Main"><a href="/final-grade-calculator/" aria-current="page">Final grade</a><a href="/weighted-grade-calculator/">Weighted grade</a><a href="/gpa-calculator/">GPA</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › Final grade calculator</p>
+<h1>Final grade calculator</h1>
+<p class="lede">Enter your current grade, how much the final exam counts, and the grade you want. You get the exact score you need on the final — plus your best and worst possible finish, a letter-grade table, and how many questions you can afford to miss.</p>
+<div class="bluf"><strong>Quick answer:</strong> with a current grade of 85% and a final worth 40%, finishing at 90% needs <strong>97.5% on the final</strong>. The formula is: required = (target − current × (1 − weight)) ÷ weight. Try your own numbers below — it takes under ten seconds.</div>
+<section class="calc" aria-label="Final grade calculator">
+<h2>Calculate what you need</h2>
+<form id="final-form" onsubmit="return false">
+<fieldset><legend>How is your class graded?</legend><div class="seg">
+<label><input type="radio" name="mode" value="percent" checked><span>Percent mode</span></label>
+<label><input type="radio" name="mode" value="points"><span>Points mode</span></label>
+</div></fieldset>
+<div id="percent-fields" class="fields">
+<div class="field"><label for="current">Current grade (%)<span class="hint">Your grade before the final</span></label><input id="current" type="number" inputmode="decimal" min="0" max="150" step="any" value="85"></div>
+<div class="field"><label for="weight">Final exam weight (%)<span class="hint">From your syllabus, e.g. 40</span></label><input id="weight" type="number" inputmode="decimal" min="1" max="100" step="any" value="40"></div>
+</div>
+<div id="points-fields" class="fields" hidden>
+<div class="field"><label for="earned">Points earned so far</label><input id="earned" type="number" inputmode="decimal" min="0" step="any" value="420"></div>
+<div class="field"><label for="possible">Points possible so far</label><input id="possible" type="number" inputmode="decimal" min="1" step="any" value="500"></div>
+<div class="field"><label for="finalpoints">Points on the final</label><input id="finalpoints" type="number" inputmode="decimal" min="1" step="any" value="200"></div>
+</div>
+<div class="fields" style="margin-top:16px">
+<div class="field"><label for="target">Target grade (%)<span class="hint">The final course grade you want</span></label><input id="target" type="number" inputmode="decimal" min="0" max="100" step="any" value="90"></div>
+<div class="field"><label for="questions">Questions on the final (optional)<span class="hint">To see how many you can miss</span></label><input id="questions" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 50"></div>
+<div class="field"><label for="classname">Class name (for your saved planner)</label><input id="classname" type="text" placeholder="e.g. Biology"></div>
+</div>
+</form>
+<div class="results" id="result" aria-live="polite"></div>
+<div class="planner">
+<h3>My saved final planner</h3>
+<p class="small">Save each class once and keep one honest finals list. Stored only in this browser (local storage) — nothing is uploaded. See the <a href="/cookie-policy/">cookie policy</a>.</p>
+<div class="btnrow"><button type="button" class="btn" id="save-class">Save this class to my planner</button>
+<button type="button" class="btn secondary" id="clear-planner">Clear saved planner</button></div>
+<p class="small" id="planner-msg" aria-live="polite"></p>
+<div id="planner-list"></div>
+</div>
+</section>
+<h2>How to use this calculator</h2>
+<ol class="steps">
+<li>Find your <strong>current grade</strong> and the <strong>final exam weight</strong> in your syllabus or grade portal. If your class runs on total points instead, switch to points mode.</li>
+<li>Enter the <strong>target grade</strong> you want to finish with — for example 90% for an A on the common scale.</li>
+<li>Read the required score, then check the honest states: <em>already secured</em>, <em>reachable</em>, <em>tight</em>, or <em>not reachable</em>.</li>
+<li>Optionally enter the number of questions on the paper to see how many you must answer correctly — and how many you can miss.</li>
+<li>Name the class and save it to your planner, then repeat for every subject.</li>
+</ol>
+<h2>The formula</h2>
+<div class="formula">Required final score = (Target − Current × (1 − Weight)) ÷ Weight
+Example: (90 − 85 × 0.60) ÷ 0.40 = (90 − 51) ÷ 0.40 = 97.5%
+
+Points mode: points needed = Target% × total points − points earned</div>
+<p>Your current grade already covers the non-final part of the course. If the final is worth 40%, your current grade decides the other 60% — that locked-in portion is what the formula subtracts from your target before dividing by the final&rsquo;s weight.</p>
+<h2>Worked examples</h2>
+<h3>Example 1 — chasing an A</h3>
+<p>Current grade 85%, final worth 40%, target 90%. Locked in: 85 × 0.60 = 51 points. Still needed: 90 − 51 = 39 points from a 40% final, so 39 ÷ 0.40 = <strong>97.5% on the final</strong>. Possible, but it leaves almost no room for mistakes.</p>
+<h3>Example 2 — protecting a B</h3>
+<p>Current grade 78%, final worth 25%, target 80%. Locked in: 78 × 0.75 = 58.5. Needed: 80 − 58.5 = 21.5, and 21.5 ÷ 0.25 = <strong>86% on the final</strong>. A strong but realistic paper.</p>
+<h3>Example 3 — points mode</h3>
+<p>You have earned 420 of 500 points so far (84%), the final is worth 200 points, and you want 85% overall. Total points: 700, so you need 0.85 × 700 = 595 points in total. That means 595 − 420 = <strong>175 of the 200 final points, or 87.5%</strong>.</p>
+<h2>Letter-grade table</h2>
+<p>The calculator builds this table live for your numbers; the letter cut-offs it uses are the common ones below.</p>
+<div class="tablewrap"><table><thead><tr><th>Letter</th><th class="num">Percent range</th><th class="num">Grade points (4.0 scale)</th></tr></thead><tbody>
+<tr><td>A</td><td class="num">90–100%</td><td class="num">4.0</td></tr>
+<tr><td>B</td><td class="num">80–89%</td><td class="num">3.0</td></tr>
+<tr><td>C</td><td class="num">70–79%</td><td class="num">2.0</td></tr>
+<tr><td>D</td><td class="num">60–69%</td><td class="num">1.0</td></tr>
+<tr><td>F</td><td class="num">Below 60%</td><td class="num">0.0</td></tr></tbody></table></div>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Using the wrong weight.</strong> &ldquo;The final is 40% of the exam grade&rdquo; is not the same as 40% of the course. Use the course-level weight from the syllabus.</li>
+<li><strong>Forgetting work still to be graded.</strong> If a project or quiz is still outstanding, your &ldquo;current grade&rdquo; will move. The <a href="/weighted-grade-calculator/">weighted grade calculator</a> helps you estimate it first.</li>
+<li><strong>Assuming rounding saves you.</strong> Some teachers round 89.5% up to an A; many do not. Plan for the exact target.</li>
+<li><strong>Ignoring dropped scores and curves.</strong> A dropped lowest quiz or a class curve can change everything — in your favour, usually, but never count on it in advance.</li>
+<li><strong>Treating &ldquo;impossible&rdquo; as &ldquo;give up&rdquo;.</strong> If an A is out of reach, the best-possible grade shown above is still worth fighting for; a B instead of a C matters for your <a href="/gpa-calculator/">GPA</a>.</li>
+</ul>
+<h2>Frequently asked questions</h2><details><summary>What if I need more than 100% on the final?</summary><p>Then the target cannot be reached on the exam alone. The calculator says so and shows your best possible finish. Ask your teacher about extra credit, a curve, or replacing a low score — and still aim for the best grade available.</p></details><details><summary>What if the calculator says my target is already secured?</summary><p>It means even a 0 on the final keeps you at or above your target. Still sit the exam: some schools fail students who skip a required final regardless of the maths.</p></details><details><summary>How many questions can I miss?</summary><p>Enter the number of questions on the paper and the calculator converts your required percentage into questions you must get right and questions you can afford to miss, assuming every question counts equally.</p></details><details><summary>Does my saved planner leave my device?</summary><p>No. It is stored in your browser&rsquo;s local storage on this device only. Clearing your browser data or using the clear button removes it.</p></details>
+<h2>Reference</h2>
+<p>For planning how grades and GPA fit into college applications, the College Board&rsquo;s student planning site is a solid starting point: <a href="https://bigfuture.collegeboard.org/" rel="noopener" target="_blank">BigFuture by College Board</a>. Your own syllabus remains the authority for weights and cut-offs.</p>
+<h2>Related calculators</h2><div class="grid"><a class="card" href="/weighted-grade-calculator/"><h3>Weighted grade calculator</h3><p>Categories with scores and weights: your current grade and each category&rsquo;s contribution.</p><p class="go">Open calculator →</p></a><a class="card" href="/gpa-calculator/"><h3>GPA calculator</h3><p>Semester GPA from credits and letter or percent grades, plus cumulative projection.</p><p class="go">Open calculator →</p></a></div><p>Or go back to <a href="/">all grade calculators</a>.</p>
+<p class="updated">Last updated 30 December 2026</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Grade Calculators</h3><p>Free final-grade, weighted-grade and GPA calculators for students — honest answers, including when a target is already secured or no longer reachable.</p><p class="small">© 2026 DevTech Labs · Muhammad Hamza</p><p class="small"><a href="mailto:hamzarajpoot0312615@gmail.com">hamzarajpoot0312615@gmail.com</a></p></div>
+<div><h3>Calculators</h3><ul><li><a href="/final-grade-calculator/">Final grade calculator</a></li><li><a href="/weighted-grade-calculator/">Weighted grade calculator</a></li><li><a href="/gpa-calculator/">GPA calculator</a></li><li><a href="/">All grade calculators</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: your school&rsquo;s syllabus, rounding, curves and extra-credit rules always win over any calculator. Nothing you type is uploaded. Last updated 30 December 2026.</p>
+</div></footer>
+<script src="/assets/i18n.js" defer></script>
+<script src="/assets/final.js" defer></script>
+</body>
+</html>

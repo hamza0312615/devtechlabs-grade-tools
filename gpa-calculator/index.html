@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPA Calculator — Semester & Cumulative GPA (4.0 Scale)</title>
+<meta name="description" content="Calculate semester GPA from credits and letter or percent grades, plus a cumulative GPA projection from your prior GPA and credits. Free, no signup.">
+<link rel="canonical" href="https://grade.devtechlabs.xyz/gpa-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grade Calculators by DevTech Labs">
+<meta property="og:title" content="GPA Calculator — Semester & Cumulative GPA (4.0 Scale)">
+<meta property="og:description" content="Calculate semester GPA from credits and letter or percent grades, plus a cumulative GPA projection from your prior GPA and credits. Free, no signup.">
+<meta property="og:url" content="https://grade.devtechlabs.xyz/gpa-calculator/">
+<meta property="og:image" content="https://grade.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://grade.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="GPA Calculator — Semester & Cumulative GPA (4.0 Scale)">
+<meta name="twitter:description" content="Calculate semester GPA from credits and letter or percent grades, plus a cumulative GPA projection from your prior GPA and credits. Free, no signup.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://grade.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "GPA calculator", "item": "https://grade.devtechlabs.xyz/gpa-calculator/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav"><a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>Grade Calculators<small>by DevTech Labs</small></span></a><nav aria-label="Main"><a href="/final-grade-calculator/">Final grade</a><a href="/weighted-grade-calculator/">Weighted grade</a><a href="/gpa-calculator/" aria-current="page">GPA</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › GPA calculator</p>
+<h1>GPA calculator</h1>
+<p class="lede">Add each course with its credits and grade — letter or percent — to get your semester GPA on the 4.0 scale. Add your prior cumulative GPA and completed credits to project where your overall GPA lands.</p>
+<div class="bluf"><strong>Quick answer:</strong> a 3-credit A (4.0) plus a 4-credit B (3.0) gives (12 + 12) ÷ 7 = <strong>3.43 GPA</strong>. Credits matter: the 4-credit B pulls harder than the 3-credit A lifts, which is why GPA is never a plain average of grades.</div>
+<section class="calc" aria-label="GPA calculator">
+<h2>Calculate your GPA</h2>
+<div id="rows"></div>
+<div class="btnrow"><button type="button" class="btn secondary" id="add-row">Add course</button></div>
+<div class="fields" style="margin-top:18px">
+<div class="field"><label for="prior-gpa">Prior cumulative GPA (optional)<span class="hint">Your GPA before this semester</span></label><input id="prior-gpa" type="number" inputmode="decimal" min="0" max="4" step="any" placeholder="e.g. 3.20"></div>
+<div class="field"><label for="prior-credits">Prior credits completed<span class="hint">Credits already on your transcript</span></label><input id="prior-credits" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 60"></div>
+</div>
+<div class="results" id="result" aria-live="polite"></div>
+</section>
+<h2>How to use this calculator</h2>
+<ol class="steps">
+<li>Add one row per course with its <strong>credits</strong> (often 3 or 4) and your expected or actual <strong>grade</strong>.</li>
+<li>Choose a letter grade, or pick <em>Percent…</em> and type a percentage — it is converted using the table below.</li>
+<li>To project your cumulative GPA, enter your <strong>prior GPA</strong> and <strong>prior completed credits</strong> from your transcript.</li>
+<li>Try &ldquo;what-if&rdquo; grades before finals: change one course at a time and watch which final exam moves your GPA most. The <a href="/final-grade-calculator/">final grade calculator</a> then tells you the score that grade requires.</li>
+</ol>
+<h2>The formula</h2>
+<div class="formula">Quality points per course = credits × grade points
+Semester GPA = total quality points ÷ total credits
+Cumulative GPA = (prior GPA × prior credits + quality points) ÷ (prior credits + new credits)</div>
+<h2>Worked examples</h2>
+<h3>Example 1 — two courses</h3>
+<p>3-credit A (4.0 → 12 quality points) and 4-credit B (3.0 → 12 quality points): 24 ÷ 7 = <strong>3.43 semester GPA</strong>.</p>
+<h3>Example 2 — three courses with plus/minus grades</h3>
+<p>4-credit A− (3.7 → 14.8), 3-credit B+ (3.3 → 9.9) and 2-credit A (4.0 → 8.0): total 32.7 quality points over 9 credits = <strong>3.63 GPA</strong>.</p>
+<h3>Example 3 — cumulative projection</h3>
+<p>You start with a 3.20 cumulative GPA over 60 credits, then earn the 3.43 semester above (24 quality points, 7 credits). New cumulative: (3.20 × 60 + 24) ÷ 67 = 216 ÷ 67 = <strong>3.22</strong>. One good semester moves a large cumulative GPA slowly — that is normal, and it works in your favour after a bad term too.</p>
+<h2>Letter-grade table</h2>
+<div class="tablewrap"><table><thead><tr><th>Letter</th><th class="num">Grade points</th><th class="num">Typical percent range</th></tr></thead><tbody>
+<tr><td>A+ / A</td><td class="num">4.0</td><td class="num">93–100%</td></tr>
+<tr><td>A−</td><td class="num">3.7</td><td class="num">90–92%</td></tr>
+<tr><td>B+</td><td class="num">3.3</td><td class="num">87–89%</td></tr>
+<tr><td>B</td><td class="num">3.0</td><td class="num">83–86%</td></tr>
+<tr><td>B−</td><td class="num">2.7</td><td class="num">80–82%</td></tr>
+<tr><td>C+</td><td class="num">2.3</td><td class="num">77–79%</td></tr>
+<tr><td>C</td><td class="num">2.0</td><td class="num">73–76%</td></tr>
+<tr><td>C−</td><td class="num">1.7</td><td class="num">70–72%</td></tr>
+<tr><td>D+</td><td class="num">1.3</td><td class="num">67–69%</td></tr>
+<tr><td>D</td><td class="num">1.0</td><td class="num">63–66%</td></tr>
+<tr><td>D−</td><td class="num">0.7</td><td class="num">60–62%</td></tr>
+<tr><td>F</td><td class="num">0.0</td><td class="num">Below 60%</td></tr>
+</tbody></table></div>
+<p class="small">Percent ranges are the common conversion used by this calculator. Your school may convert differently, and some weight honours or AP courses above 4.0.</p>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Averaging grade points without credits.</strong> A 1-credit lab and a 4-credit lecture do not count equally.</li>
+<li><strong>Using attempted credits instead of completed credits</strong> for the prior total. Use the credit count your transcript used for your current cumulative GPA.</li>
+<li><strong>Expecting one semester to fix everything.</strong> With 90 prior credits, even a 4.0 semester moves the cumulative figure by only a few hundredths. Steady semesters are what move it.</li>
+<li><strong>Ignoring pass/fail and repeated courses.</strong> Many schools exclude pass/fail from GPA and replace repeated grades — rules vary, so check your handbook.</li>
+<li><strong>Treating a projection as a promise.</strong> This is a planning estimate; your registrar&rsquo;s calculation is the official one.</li>
+</ul>
+<h2>Frequently asked questions</h2><details><summary>What is a good GPA?</summary><p>On a 4.0 scale, 3.5 and above is generally considered strong, 3.0 is a solid B average, and many scholarships and programmes set cut-offs between 3.0 and 3.5. What matters most is the requirement of the opportunity you are aiming at.</p></details><details><summary>Can GPA go above 4.0?</summary><p>On an unweighted 4.0 scale, no. Some high schools weight honours, AP or IB courses so GPAs can exceed 4.0; this calculator uses the standard unweighted scale.</p></details><details><summary>How do percent grades convert to grade points?</summary><p>Using the table above — for example 93–100% counts as 4.0 and 83–86% as 3.0. If your school publishes its own conversion, use theirs.</p></details><details><summary>Why did my cumulative GPA barely move?</summary><p>Because it averages every credit you have completed. The more prior credits you have, the smaller one semester&rsquo;s share — the projection formula above shows exactly how much.</p></details>
+<h2>Reference</h2>
+<p>For how GPA is viewed in college planning and applications, see the College Board&rsquo;s student site, <a href="https://bigfuture.collegeboard.org/" rel="noopener" target="_blank">BigFuture by College Board</a>. Your school&rsquo;s handbook defines its own scale and rules.</p>
+<h2>Related calculators</h2><div class="grid"><a class="card" href="/final-grade-calculator/"><h3>Final grade calculator</h3><p>What you need on the final — percent or points mode, with a saved multi-class planner.</p><p class="go">Open calculator →</p></a><a class="card" href="/weighted-grade-calculator/"><h3>Weighted grade calculator</h3><p>Categories with scores and weights: your current grade and each category&rsquo;s contribution.</p><p class="go">Open calculator →</p></a></div><p>Or go back to <a href="/">all grade calculators</a>.</p>
+<p class="updated">Last updated 30 December 2026</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Grade Calculators</h3><p>Free final-grade, weighted-grade and GPA calculators for students — honest answers, including when a target is already secured or no longer reachable.</p><p class="small">© 2026 DevTech Labs · Muhammad Hamza</p><p class="small"><a href="mailto:hamzarajpoot0312615@gmail.com">hamzarajpoot0312615@gmail.com</a></p></div>
+<div><h3>Calculators</h3><ul><li><a href="/final-grade-calculator/">Final grade calculator</a></li><li><a href="/weighted-grade-calculator/">Weighted grade calculator</a></li><li><a href="/gpa-calculator/">GPA calculator</a></li><li><a href="/">All grade calculators</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: your school&rsquo;s syllabus, rounding, curves and extra-credit rules always win over any calculator. Nothing you type is uploaded. Last updated 30 December 2026.</p>
+</div></footer>
+<script src="/assets/i18n.js" defer></script>
+<script src="/assets/gpa.js" defer></script>
+</body>
+</html>
