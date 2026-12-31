@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attendance Calculator — 75% Rule, All Subjects</title>
+<meta name="description" content="Attendance calculator for every subject at once: your percentage, classes to attend to reach 75%, classes you can miss, and a whole-term plan.">
+<link rel="canonical" href="https://grade.devtechlabs.xyz/attendance-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grade Calculators by DevTech Labs">
+<meta property="og:title" content="Attendance Calculator — 75% Rule, All Subjects">
+<meta property="og:description" content="Attendance calculator for every subject at once: your percentage, classes to attend to reach 75%, classes you can miss, and a whole-term plan.">
+<meta property="og:url" content="https://grade.devtechlabs.xyz/attendance-calculator/">
+<meta property="og:image" content="https://grade.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://grade.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Attendance Calculator — 75% Rule, All Subjects">
+<meta name="twitter:description" content="Attendance calculator for every subject at once: your percentage, classes to attend to reach 75%, classes you can miss, and a whole-term plan.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://grade.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Attendance calculator", "item": "https://grade.devtechlabs.xyz/attendance-calculator/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav"><a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>Grade Calculators<small>by DevTech Labs</small></span></a><nav aria-label="Main"><a href="/final-grade-calculator/">Final grade</a><a href="/weighted-grade-calculator/">Weighted grade</a><a href="/gpa-calculator/">GPA</a><a href="/test-score-calculator/">Test score</a><a href="/attendance-calculator/" aria-current="page">Attendance</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › Attendance calculator</p>
+<h1>Attendance calculator</h1>
+<p class="lede">Add every subject, not just one: for each, see your attendance percentage, how many classes in a row you must attend to reach your target (75% is the common exam-eligibility rule), how many you can safely miss, and — if you enter the classes left this term — whether the target is still reachable at all. Your subjects are saved in your own browser, so the plan is here next week too.</p>
+<div class="bluf"><strong>Quick answer:</strong> 34 attended of 48 held is 34 ÷ 48 × 100 = <strong>70.83%</strong>. To reach 75% you must attend the next <strong>8 classes in a row</strong> (42 of 56 = 75%) — not 2, because every class you attend also adds to the total held. Most institutions judge each subject separately, so one strong subject does not rescue a short one.</div>
+<section class="calc" aria-label="Attendance calculator">
+<h2>Calculate your attendance</h2>
+<div class="fields">
+<div class="field"><label for="target">Attendance you need (%)<span class="hint">75 is the most common rule; use your institution's figure</span></label><input id="target" type="number" inputmode="decimal" min="1" max="100" step="any" value="75"></div>
+</div>
+<div id="subjects" style="margin-top:16px"></div>
+<div class="btnrow"><button type="button" class="btn" id="add-subject">Add subject</button><button type="button" class="btn" id="clear-subjects">Clear saved subjects</button></div>
+<div class="results" id="result" aria-live="polite"></div>
+</section>
+<h2>How to use this calculator</h2>
+<ol class="steps">
+<li>Set the <strong>attendance you need</strong> — the minimum your school, college or university requires, commonly 75%. If different subjects have different rules, run the strictest one here and check the others by changing the target.</li>
+<li>For each subject enter <strong>attended</strong> and <strong>held so far</strong> from your portal or register. Add a row per subject with <strong>Add subject</strong>; lectures and labs are usually counted separately, so give each its own row.</li>
+<li>Add <strong>classes left this term</strong> if you know them. That turns a percentage into a plan: the fewest of the remaining classes you must attend, and an honest warning if the target is already out of reach.</li>
+<li>Add <strong>classes per week</strong> to see recovery in weeks, not just classes — “8 in a row” at 3 a week is about 3 weeks of no absences.</li>
+<li>Come back weekly and update attended/held. Your rows are stored only in this browser (local storage); nothing is uploaded, and <strong>Clear saved subjects</strong> deletes them.</li>
+</ol>
+<h2>The formulas</h2>
+<div class="formula">Attendance % = attended ÷ held × 100
+Below target T: classes to attend in a row = ceil((T × held − attended) ÷ (1 − T))
+At/above target: classes you can miss = floor(attended ÷ T − held)
+Whole term: attend at least ceil(T × (held + left)) − attended of the classes left</div>
+<p>Here T is the target as a decimal (75% = 0.75), and ceil/floor round to whole classes in the safe direction: up for classes you need, down for classes you can miss. The percentage is compared exactly, never rounded up — 74.99% against a 75% rule is short, and this calculator will not pretend otherwise. Whether your institution rounds, condones a shortage, or excludes approved medical leave is its decision, not a calculator's.</p>
+<h2>Worked examples</h2>
+<h3>Example 1 — recovering to 75%</h3>
+<p>Mathematics, 34 of 48 attended (70.83%), 20 classes left, 3 a week. Classes needed in a row: (0.75 × 48 − 34) ÷ 0.25 = 2 ÷ 0.25 = <strong>8</strong>, giving 42 of 56 = 75% — about 3 weeks without an absence. Over the whole term, 68 classes will be held and 75% of 68 is 51, so you must attend at least 51 − 34 = <strong>17 of the remaining 20</strong> (you may miss 3, but not before you have banked the recovery if your institution checks mid-term).</p>
+<h3>Example 2 — how many can I miss?</h3>
+<p>Physics, 41 of 50 attended (82%). Classes you can miss: floor(41 ÷ 0.75 − 50) = floor(4.67) = <strong>4</strong>. Check: miss 4 and you are 41 of 54 = 75.93%, still safe; miss a 5th and 41 of 55 = 74.55%, below the line. The spare margin is always smaller than it feels.</p>
+<h3>Example 3 — when it is too late</h3>
+<p>60 attended of 90 held (66.67%) with only 20 classes left: even attending all 20 finishes at 80 of 110 = <strong>72.73%</strong>, below 75%. The honest answer is not a bigger effort number — it is to talk to your department now about condonation, medical certificates or approved leave, while there is still time for paperwork. This calculator says “no longer reachable” in exactly this case instead of printing a fantasy.</p>
+<h2>Attendance needed by term length</h2>
+<p>For a whole term of each length, the fewest classes to attend for 75% and 80% (rounded up, because part of a class does not count):</p>
+<div class="tablewrap"><table><thead><tr><th class="num">Classes in term</th><th class="num">Attend for 75%</th><th class="num">May miss</th><th class="num">Attend for 80%</th><th class="num">May miss</th></tr></thead><tbody>
+<tr><td class="num">30</td><td class="num">23</td><td class="num">7</td><td class="num">24</td><td class="num">6</td></tr>
+<tr><td class="num">40</td><td class="num">30</td><td class="num">10</td><td class="num">32</td><td class="num">8</td></tr>
+<tr><td class="num">45</td><td class="num">34</td><td class="num">11</td><td class="num">36</td><td class="num">9</td></tr>
+<tr><td class="num">60</td><td class="num">45</td><td class="num">15</td><td class="num">48</td><td class="num">12</td></tr>
+<tr><td class="num">90</td><td class="num">68</td><td class="num">22</td><td class="num">72</td><td class="num">18</td></tr>
+<tr><td class="num">120</td><td class="num">90</td><td class="num">30</td><td class="num">96</td><td class="num">24</td></tr>
+</tbody></table></div>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>“I only need a few more.”</strong> At 70 of 100 (70%) reaching 75% takes 20 classes in a row, not 5 — each attended class raises the total too: 75 of 105 is only 71.42%. This is the single most common attendance miscalculation.</li>
+<li><strong>Judging by the overall percentage.</strong> 90% overall can hide one subject at 65%. Where the rule is per subject, the short subject decides your exam eligibility.</li>
+<li><strong>Mixing lectures and labs.</strong> If your institution counts them separately, averaging them together invents a percentage nobody official recognises. One row each.</li>
+<li><strong>Assuming rounding saves you.</strong> Some institutions round 74.6% to 75%; many automated portals do not. Plan to the exact figure and treat any rounding as a bonus.</li>
+<li><strong>Waiting until the end.</strong> Recovery gets mathematically harder every week, and condonation paperwork takes time. The “classes left” check exists so you find out while options remain.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>How do I calculate my attendance percentage?</summary><p>Divide classes attended by classes held so far and multiply by 100. Attended 34 of 48 held is 34 ÷ 48 × 100 = 70.83%. Do it per subject if your institution applies its rule per subject.</p></details>
+<details><summary>How many classes do I need to attend to reach 75%?</summary><p>Solve (attended + x) ÷ (held + x) ≥ 0.75, which gives x ≥ (0.75 × held − attended) ÷ 0.25, rounded up to a whole class. The calculator does this for every subject you add and checks the result against the exact fraction.</p></details>
+<details><summary>How many classes can I miss and stay at 75%?</summary><p>floor(attended ÷ 0.75 − held). At 41 of 50 (82%) that is 4 classes: 41 of 54 is 75.93%, but a 5th absence makes 41 of 55 = 74.55%.</p></details>
+<details><summary>Is 75% attendance required everywhere?</summary><p>No. 75% is a common minimum in many South Asian schools, colleges and universities, but thresholds, condonation limits and medical-leave rules vary by institution and sometimes by subject. Your student handbook or examination office is the authority — enter its figure as the target.</p></details>
+<details><summary>Are my subjects saved?</summary><p>Yes, in your own browser's local storage on this device only, so you can update them weekly. Nothing is uploaded or shared, and “Clear saved subjects” removes them.</p></details>
+<h2>Reference</h2>
+<p>For why regular attendance matters beyond eligibility rules, see <a href="https://www.attendanceworks.org/" rel="noopener" target="_blank">Attendance Works</a>, which researches chronic absence and school attendance. Your institution's own regulations define its threshold and any condonation.</p>
+<h2>Related calculators</h2><div class="grid"><a class="card" href="/final-grade-calculator/"><h3>Final grade calculator</h3><p>What you need on the final — percent or points mode, with a saved multi-class planner.</p><p class="go">Open calculator →</p></a><a class="card" href="/gpa-calculator/"><h3>GPA calculator</h3><p>Semester and cumulative GPA from credits and letter or percent grades.</p><p class="go">Open calculator →</p></a><a class="card" href="/test-score-calculator/"><h3>Test score calculator</h3><p>Percent, letter grade, grading chart and miss budget for a single test.</p><p class="go">Open calculator →</p></a></div><p>Once attendance is safe, plan the marks too with the <a href="/weighted-grade-calculator/">weighted grade calculator</a>, or go back to <a href="/">all grade calculators</a>.</p>
+<p class="updated">Last updated 31 December 2026</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Grade Calculators</h3><p>Free final-grade, weighted-grade, GPA, test-score and attendance calculators for students — honest answers, including when a target is already secured or no longer reachable.</p><p class="small">© 2026 DevTech Labs · Muhammad Hamza</p><p class="small"><a href="mailto:hamzarajpoot0312615@gmail.com">hamzarajpoot0312615@gmail.com</a></p></div>
+<div><h3>Calculators</h3><ul><li><a href="/final-grade-calculator/">Final grade calculator</a></li><li><a href="/weighted-grade-calculator/">Weighted grade calculator</a></li><li><a href="/gpa-calculator/">GPA calculator</a></li><li><a href="/test-score-calculator/">Test score calculator</a></li><li><a href="/attendance-calculator/">Attendance calculator</a></li><li><a href="/">All grade calculators</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: your institution's attendance rules, rounding, condonation and medical-leave policies always win over any calculator. Nothing you type is uploaded. Last updated 31 December 2026.</p>
+</div></footer>
+<script src="/assets/i18n.js" defer></script>
+<script src="/assets/attendance.js" defer></script>
+</body>
+</html>
