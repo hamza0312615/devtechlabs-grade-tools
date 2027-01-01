@@ -1,0 +1,16 @@
+# Grade Calculators by DevTech Labs
+
+> Free calculators by DevTech Labs (founder: Muhammad Hamza). No sign-up; calculations run in the browser.
+
+## Pages
+- https://grade.devtechlabs.xyz/
+- https://grade.devtechlabs.xyz/final-grade-calculator/
+- https://grade.devtechlabs.xyz/weighted-grade-calculator/
+- https://grade.devtechlabs.xyz/gpa-calculator/
+- https://grade.devtechlabs.xyz/about/
+- https://grade.devtechlabs.xyz/contact/
+- https://grade.devtechlabs.xyz/privacy-policy/
+- https://grade.devtechlabs.xyz/cookie-policy/
+- https://grade.devtechlabs.xyz/terms/
+- https://grade.devtechlabs.xyz/test-score-calculator/
+- https://grade.devtechlabs.xyz/attendance-calculator/
