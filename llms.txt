@@ -14,3 +14,4 @@
 - https://grade.devtechlabs.xyz/terms/
 - https://grade.devtechlabs.xyz/test-score-calculator/
 - https://grade.devtechlabs.xyz/attendance-calculator/
+- https://grade.devtechlabs.xyz/gpa-goal-planner/

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPA Goal Planner — Can You Still Reach Your Target?</title>
+<meta name="description" content="GPA goal planner: the semester GPA you need to reach your target, whether one semester can do it, and how many semesters it takes at your pace.">
+<link rel="canonical" href="https://grade.devtechlabs.xyz/gpa-goal-planner/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#312e81">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grade Calculators by DevTech Labs">
+<meta property="og:title" content="GPA Goal Planner — Can You Still Reach Your Target?">
+<meta property="og:description" content="GPA goal planner: the semester GPA you need to reach your target, whether one semester can do it, and how many semesters it takes at your pace.">
+<meta property="og:url" content="https://grade.devtechlabs.xyz/gpa-goal-planner/">
+<meta property="og:image" content="https://grade.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://grade.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="GPA Goal Planner — Can You Still Reach Your Target?">
+<meta name="twitter:description" content="GPA goal planner: the semester GPA you need to reach your target, whether one semester can do it, and how many semesters it takes at your pace.">
+<link rel="stylesheet" href="/assets/styles.css?v=20270101navfix">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://grade.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "GPA goal planner", "item": "https://grade.devtechlabs.xyz/gpa-goal-planner/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav"><a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>Grade Calculators<small>by DevTech Labs</small></span></a><nav aria-label="Main"><a href="/final-grade-calculator/">Final grade</a><a href="/weighted-grade-calculator/">Weighted grade</a><a href="/gpa-calculator/">GPA</a><a href="/test-score-calculator/">Test score</a><a href="/attendance-calculator/">Attendance</a><a href="/gpa-goal-planner/" aria-current="page">GPA goal</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › GPA goal planner</p>
+<h1>GPA goal planner</h1>
+<p class="lede">Can you still reach a 3.5 — and if not next semester, then when? Enter your current cumulative GPA, the credits behind it, your target and next semester's credits. You get the exact semester GPA required, a plain reachable-or-not verdict, and how many semesters the target takes at a pace you can actually hold. Your plan is saved in your own browser only.</p>
+<div class="bluf"><strong>Quick answer:</strong> at 2.80 over 60 credits, reaching 3.20 in one 15-credit semester would need a <strong>4.80 semester GPA</strong> — impossible on a 4.0 scale; even a perfect semester only reaches 3.04. At a steady 3.70 per semester the same target takes <strong>4 semesters</strong>. Credits already banked are heavy: the more you have, the slower your cumulative GPA can move.</div>
+<section class="calc" aria-label="GPA goal planner">
+<h2>Plan your GPA goal</h2>
+<div class="fields">
+<div class="field"><label for="cur-gpa">Current cumulative GPA<span class="hint">From your transcript, e.g. 2.80</span></label><input id="cur-gpa" type="number" inputmode="decimal" min="0" step="any" value="2.80"></div>
+<div class="field"><label for="cur-credits">Credits completed<span class="hint">Graded credits behind that GPA</span></label><input id="cur-credits" type="number" inputmode="decimal" min="0" step="any" value="60"></div>
+<div class="field"><label for="target-gpa">Target GPA<span class="hint">The cumulative GPA you want</span></label><input id="target-gpa" type="number" inputmode="decimal" min="0" step="any" value="3.20"></div>
+<div class="field"><label for="next-credits">Credits per semester<span class="hint">Your usual load, e.g. 15</span></label><input id="next-credits" type="number" inputmode="decimal" min="0" step="any" value="15"></div>
+<div class="field"><label for="pace-gpa">Realistic semester GPA<span class="hint">The pace you can hold, e.g. 3.70</span></label><input id="pace-gpa" type="number" inputmode="decimal" min="0" step="any" value="3.70"></div>
+<div class="field"><label for="scale-max">Scale maximum<span class="hint">4.0 standard; 4.3 if A+ counts extra</span></label><input id="scale-max" type="number" inputmode="decimal" min="0" step="any" value="4.0"></div>
+</div>
+<div class="results" id="result" aria-live="polite"></div>
+<div id="scenarios"></div>
+<div class="btnrow"><button class="btn" id="copy-plan" type="button">Copy my plan</button><button class="btn" id="clear-plan" type="button">Reset example</button></div>
+</section>
+<h2>How the maths works</h2>
+<p>Cumulative GPA is a credit-weighted average, so think in <strong>quality points</strong>: your record so far is worth current GPA × credits completed. A target after new credits needs target × (old + new credits) total points; the difference is what next semester must supply, divided by next semester's credits. That is the whole formula — and it is why a big credit bank makes your GPA stubborn: 60 credits at 2.80 is 168 points, and one 15-credit semester can add at most 60 more.</p>
+<div class="formula">Required semester GPA = (target × (credits done + new credits) − current GPA × credits done) ÷ new credits<br>Semesters at pace a = credits done × (target − current) ÷ (credits per semester × (a − target)), rounded up — only works if pace &gt; target</div>
+<h2>Worked examples</h2>
+<ul class="tight">
+<li><strong>Reachable in one semester:</strong> 3.40 over 30 credits, target 3.50, 15 credits next term. Required = (3.50 × 45 − 3.40 × 30) ÷ 15 = (157.5 − 102) ÷ 15 = <strong>3.70</strong>. Hard, but real.</li>
+<li><strong>Not reachable in one semester:</strong> 2.80 over 60 credits, target 3.20, 15 credits. Required = (3.20 × 75 − 168) ÷ 15 = <strong>4.80</strong>. A perfect 4.0 semester reaches only (168 + 60) ÷ 75 = 3.04. At 3.70 every semester: 60 × 0.40 ÷ (15 × 0.50) = 3.2, so <strong>4 semesters</strong> (after 3 you are at 3.19, after 4 at 3.25).</li>
+<li><strong>The pace trap:</strong> if your semester pace equals your target — say both 3.20 — you approach 3.20 forever without arriving, because every new semester averages exactly at the target while the old record sits below it. Your pace must be <em>above</em> the target, and the closer it is, the more semesters it takes.</li>
+</ul>
+<h2>Ways students actually move a GPA</h2>
+<ul class="tight">
+<li><strong>Retakes, where policy allows:</strong> some schools replace the old grade, some average both, some count both attempts. Replacement is by far the strongest lever — check your handbook before planning around it.</li>
+<li><strong>Credit load:</strong> more credits at a high pace moves the average faster, but only if the grades hold. A heavier load that drops your pace can be slower than a lighter load at full pace — test both in the planner.</li>
+<li><strong>Protect the pace:</strong> one weak semester early in the plan costs more than the same semester later, because its credits join the bank you then have to outrun.</li>
+<li><strong>Know your real current figure:</strong> use the <a href="/gpa-calculator/">GPA calculator</a> to project this semester course by course, and the <a href="/final-grade-calculator/">final grade calculator</a> for what each course needs.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>How many semesters does it take to raise my GPA?</summary><p>It depends on three numbers: credits already completed, the gap to your target, and your semester pace above the target. Example: 2.80 over 60 credits to 3.20 at 3.70 per 15-credit semester takes 4 semesters. Enter your own numbers above — the planner shows the exact count and the pace table.</p></details>
+<details><summary>Can I raise my GPA from 2.8 to 3.2 in one semester?</summary><p>Only with few credits behind you. Over 60 completed credits a 15-credit semester would need a 4.80 GPA, which does not exist on a 4.0 scale; a perfect semester reaches 3.04. With 15 credits completed instead, the same jump needs (3.20 × 30 − 2.80 × 15) ÷ 15 = 3.60 — very possible.</p></details>
+<details><summary>Why does my GPA move so slowly?</summary><p>Because cumulative GPA weights every credit equally. After 90 credits, one 15-credit semester is only one seventh of your record, so even a 4.0 semester moves the average by about (4.0 − current) × 15 ÷ 105. Early semesters set the anchor; later semesters nudge it.</p></details>
+<details><summary>What if my school uses a 4.3 scale or weighted grades?</summary><p>Set the scale maximum to 4.3 and enter GPAs on that scale. Weighted high-school GPAs (Honors/AP bonuses) follow your school's own rules — the planner still works if current, target and pace are all on the same weighted scale.</p></details>
+<details><summary>Is my plan saved anywhere?</summary><p>Only in your browser's localStorage on this device, so it is here when you return. Nothing is uploaded and there is no account. Reset returns to the worked example. See the <a href="/cookie-policy/">cookie policy</a>.</p></details>
+<p class="updated">Last updated 2 January 2027 · Built by <a href="/about/">DevTech Labs</a></p>
+<section><h2>Reference</h2><p>For how quality points and cumulative GPA are defined on a transcript, see the <a href="https://www.collegeboard.org/" rel="noopener">College Board</a> guidance on GPA — your own school's handbook remains the authority for retakes, rounding and scale.</p></section>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Grade Calculators</h3><p>Free final-grade, weighted-grade, GPA, test-score, attendance and GPA-goal calculators for students — honest answers, including when a target is already secured or no longer reachable.</p><p class="small">© 2027 DevTech Labs · Muhammad Hamza</p><p class="small"><a href="mailto:hamzarajpoot0312615@gmail.com">hamzarajpoot0312615@gmail.com</a></p></div>
+<div><h3>Calculators</h3><ul><li><a href="/final-grade-calculator/">Final grade calculator</a></li><li><a href="/weighted-grade-calculator/">Weighted grade calculator</a></li><li><a href="/gpa-calculator/">GPA calculator</a></li><li><a href="/">All grade calculators</a></li><li><a href="/test-score-calculator/">Test score calculator</a></li><li><a href="/attendance-calculator/">Attendance calculator</a></li><li><a href="/gpa-goal-planner/">GPA goal planner</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: your school&rsquo;s syllabus, rounding, curves and extra-credit rules always win over any calculator. Nothing you type is uploaded. Last updated 2 January 2027.</p>
+</div></footer>
+<script src="/assets/gpagoal.js?v=20270102gpagoal" defer></script>
+<script src="/assets/i18n.js?v=20270102gpagoal" defer></script>
+</body>
+</html>
